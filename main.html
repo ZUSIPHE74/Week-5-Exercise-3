@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MobiWash Login</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+        }
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 50px;
+            height: 100vh;
+            background: #1a1a1a;
+            transition: 0.3s;
+            padding-top: 20px;
+            overflow: hidden;
+        }
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        #toggleBtn {
+            cursor: pointer;
+            color: white;
+            font-size: 25px;
+            margin-left: 10px;
+            transition: 0.3s;
+        }
+        .login-container {
+            margin-left: 50px;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-box {
+            background: white;
+            width: 350px;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #aaa;
+        }
+
+        .login-box h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .login-box input {
+            width: 100%;
+            margin-bottom: 15px;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        .login-box button {
+            width: 100%;
+            padding: 12px;
+            background: #1a73e8;
+            border: none;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        #errorModal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            width: 300px;
+            text-align: center;
+            box-shadow: 0 0 10px #666;
+        }
+
+        #modalClose {
+            margin-top: 15px;
+            padding: 10px;
+            background: #ff3333;
+            border: none;
+            width: 100%;
+            color: white;
+            cursor: pointer;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div id="toggleBtn">☰</div>
+        <a href="#">Dashboard</a>
+        <a href="#">Bookings</a>
+        <a href="#">Clients</a>
+        <a href="#">Settings</a>
+    </div>
+
+    <div class="login-container">
+        <div class="login-box">
+            <h2>MobiWash Login</h2>
+            <form id="loginForm">
+                <input type="text" id="username" placeholder="Username" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="errorModal">
+        <div class="modal-content">
+            <p>Incorrect username or password.</p>
+            <button id="modalClose">Close</button>
+        </div>
+    </div>
+
+    <script>
+        const loginForm = document.getElementById("loginForm");
+        const usernameInput = document.getElementById("username");
+        const passwordInput = document.getElementById("password");
+
+        const errorModal = document.getElementById("errorModal");
+        const modalCloseBtn = document.getElementById("modalClose");
+
+        const sidebar = document.querySelector(".sidebar");
+        const toggleBtn = document.getElementById("toggleBtn");
+        const sidebarLinks = document.querySelectorAll(".sidebar a");
+
+        errorModal.style.display = "none";
+
+        function showModal() {
+            errorModal.style.display = "flex";
+        }
+
+        function hideModal() {
+            errorModal.style.display = "none";
+        }
+
+        modalCloseBtn.addEventListener("click", hideModal);
+
+        const VALID_USERNAME = "admin";
+        const VALID_PASSWORD = "1234";
+
+        loginForm.addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const user = usernameInput.value.trim();
+            const pass = passwordInput.value.trim();
+
+            if (user === VALID_USERNAME && pass === VALID_PASSWORD) {
+                window.location.href = "index.html";
+            } else {
+                showModal();
+            }
+        });
+
+        let sidebarOpen = false;
+
+        toggleBtn.addEventListener("click", function() {
+            sidebarOpen = !sidebarOpen;
+
+            if (sidebarOpen) {
+                sidebar.style.width = "272px";
+                toggleBtn.style.transform = "rotate(90deg)";
+                sidebarLinks.forEach(link => link.style.opacity = "1");
+            } else {
+                sidebar.style.width = "50px";
+                toggleBtn.style.transform = "rotate(0deg)";
+                sidebarLinks.forEach(link => link.style.opacity = "0");
+            }
+        });
+    </script>
+
+</body>
+</html>
